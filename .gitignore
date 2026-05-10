@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml

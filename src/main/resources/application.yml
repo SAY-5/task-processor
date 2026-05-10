@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: task-processor
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    root: INFO
+    com.say5.taskproc: INFO
+    software.amazon.awssdk: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  endpoint: ${AWS_ENDPOINT:}
+  access-key-id: ${AWS_ACCESS_KEY_ID:test}
+  secret-access-key: ${AWS_SECRET_ACCESS_KEY:test}
+
+task-processor:
+  main-queue-name: ${TP_MAIN_QUEUE:tasks}
+  dlq-queue-name: ${TP_DLQ_QUEUE:tasks-dlq}
+  in-progress-table-name: ${TP_INPROGRESS_TABLE:tasks_in_progress}
+  completed-table-name: ${TP_COMPLETED_TABLE:tasks_completed}
+  dlq-table-name: ${TP_DLQ_TABLE:tasks_dlq}
+  max-attempts: ${TP_MAX_ATTEMPTS:3}
+  batch-size: ${TP_BATCH_SIZE:10}
+  wait-time-seconds: ${TP_WAIT_SECONDS:5}
+  visibility-timeout-seconds: ${TP_VISIBILITY_SECONDS:30}
+  consumer-id: ${TP_CONSUMER_ID:consumer-local}
+  consumer-enabled: ${TP_CONSUMER_ENABLED:true}
+  dashboard-install-enabled: ${TP_DASHBOARD_ENABLED:true}
+  dashboard-json-path: ${TP_DASHBOARD_PATH:classpath:cloudwatch/dashboard.json}
+  metrics-namespace: ${TP_METRICS_NS:TaskProcessor}
