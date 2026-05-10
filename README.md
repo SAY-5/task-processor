@@ -78,7 +78,7 @@ The load-bearing IT in `src/test/java/com/say5/taskproc/integration/LoadIT.java`
 - runs 3 in-process `TaskConsumer` replicas against the same queue
 - asserts 950 land in `tasks_completed`, 50 land in `tasks_dlq`, and **no task_id appears in both tables**
 
-Measured on a local run (macOS, localstack 3.8.1 on colima, single-host):
+Measured on GitHub Actions `ubuntu-latest` (Docker daemon + localstack 3.8.1) in [run 25641566349](https://github.com/SAY-5/task-processor/actions/runs/25641566349):
 
 | metric                     | value                       |
 | -------------------------- | --------------------------- |
@@ -88,11 +88,12 @@ Measured on a local run (macOS, localstack 3.8.1 on colima, single-host):
 | duplicates (both tables)   | 0                           |
 | consumer replicas          | 3                           |
 | max attempts before DLQ    | 3                           |
-| publish wall               | 545 ms (`SendMessageBatch`) |
-| processing wall            | 38.9 s                      |
-| end-to-end IT wall         | ~75 s (incl. localstack startup) |
+| publish wall               | 751 ms (`SendMessageBatch`) |
+| processing wall            | 45.9 s                      |
+| DlqReplayIT wall           | 42.4 s (one task, 3 attempts) |
+| total CI wall              | 2m 56s                      |
 
-These numbers are also reproducible from the failsafe stdout — search for `[LoadIT] published` and `[LoadIT] FINAL` in the build log. CI runs the same test on every push.
+These numbers are reproducible from the failsafe stdout — search for `[LoadIT] published` and `[LoadIT] FINAL` in the build log. CI runs the same test on every push.
 
 ## Dashboard JSON design
 
